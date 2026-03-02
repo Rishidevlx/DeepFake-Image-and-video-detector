@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Detector | AI Forensic Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- 3D Interactive Background Elements -->
+    <div class="glass-bg"></div>
+    <div id="blob"></div>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>DeepFake<span>Detector</span></h1>
+            </div>
+            <p class="subtitle">Neural Forensic Engine v2.0</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section id="upload-section" class="panel active">
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*,video/mp4,video/x-m4v,video/*" hidden>
+                    <div class="drop-content">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <h3>Drag & Drop Media Here</h3>
+                        <p>Initiate forensic protocol</p>
+                        <span class="file-types">Supports JPG, PNG, MP4, AVI</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview & Analysis Section -->
+            <section id="analysis-section" class="panel">
+                <div class="preview-container" id="preview-container">
+                    <div id="media-preview">
+                        <!-- Image or Video will be injected here -->
+                    </div>
+                    <button id="reset-btn" class="icon-btn" title="Terminate & Upload new file">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                    <div class="file-info" id="file-info">
+                        filename.jpg (2.4 MB)
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="analyze-btn" class="primary-btn">
+                        <i class="fa-solid fa-radar"></i> Initialize Scan
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="hidden">
+                    <div class="cube-spinner">
+                        <div class="cube-face"></div>
+                        <div class="cube-face"></div>
+                        <div class="cube-face"></div>
+                        <div class="cube-face"></div>
+                        <div class="cube-face"></div>
+                        <div class="cube-face"></div>
+                    </div>
+                    <p class="scan-text">Extracting neural features...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="result-section" class="hidden">
+                    <div class="result-header">
+                        <h2>Diagnostic Complete</h2>
+                        <div id="final-badge" class="badge">
+                            <!-- Injected badge (Authentic/DeepFake) -->
+                        </div>
+                    </div>
+
+                    <!-- Modern AI Dashboard Interface -->
+                    <div class="dashboard-grid">
+
+                        <!-- Left Panel: Main Evaluation Ring -->
+                        <div class="dash-card main-evaluation">
+                            <h3>Threat Level</h3>
+
+                            <div class="radial-progress-container">
+                                <svg class="progress-ring" width="180" height="180">
+                                    <circle class="progress-ring-bg" stroke="rgba(16,185,129,0.1)" stroke-width="12"
+                                        fill="transparent" r="80" cx="90" cy="90" />
+                                    <circle id="threat-ring" class="progress-ring-circle" stroke="var(--primary)"
+                                        stroke-width="12" stroke-linecap="round" fill="transparent" r="80" cx="90"
+                                        cy="90" style="stroke-dasharray: 502; stroke-dashoffset: 502;" />
+                                </svg>
+                                <div class="ring-overlay">
+                                    <span id="confidence-text">--%</span>
+                                    <span class="ring-label">Confidence</span>
+                                </div>
+                            </div>
+
+                            <div class="evaluation-footer" id="meter-fill-wrapper">
+                                <div id="meter-fill" class="hidden"></div> <!-- Keeping ID for JS compatibility -->
+                                <p class="eval-status" id="eval-status">Calculating vectors...</p>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Micro-metrics Grid -->
+                        <div class="dash-card metrics-container">
+                            <h3><i class="fa-solid fa-server"></i> Sub-System Telemetry</h3>
+
+                            <div class="metrics-grid">
+                                <!-- Metric 1 -->
+                                <div class="metric-item">
+                                    <div class="metric-icon"><i class="fa-solid fa-brain"></i></div>
+                                    <div class="metric-data">
+                                        <span class="m-value" id="cnn-score">--</span>
+                                        <span class="m-label">Deep Learning Vector</span>
+                                    </div>
+                                </div>
+
+                                <!-- Metric 2 -->
+                                <div class="metric-item">
+                                    <div class="metric-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                                    <div class="metric-data">
+                                        <span class="m-value" id="forensic-score">--</span>
+                                        <span class="m-label">Forensic Anomalies</span>
+                                    </div>
+                                </div>
+
+                                <!-- Metric 3 -->
+                                <div class="metric-item">
+                                    <div class="metric-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                                    <div class="metric-data">
+                                        <span class="m-value" id="proc-time">--</span>
+                                        <span class="m-label">Inference Latency</span>
+                                    </div>
+                                </div>
+
+                                <!-- Metric 4 -->
+                                <div class="metric-item">
+                                    <div class="metric-icon"><i class="fa-solid fa-film"></i></div>
+                                    <div class="metric-data">
+                                        <span class="m-value" id="frames-count">--</span>
+                                        <span class="m-label">Frames Analyzed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <footer>
+            <p>System Optimized for Local Inference ⚡ Zero Network Calls</p>
+        </footer>
+    </div>
+
+    <script src="../static/app.js"></script>
+</body>
+
+</html>
